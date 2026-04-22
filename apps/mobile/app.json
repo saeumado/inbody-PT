@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "FitCore",
+    "slug": "fitcore",
+    "scheme": "fitcore",
+    "plugins": [
+      "expo-router",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.fitcore.app"
+    }
+  }
+}

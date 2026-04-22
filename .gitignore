@@ -1,0 +1,16 @@
+node_modules
+.turbo
+dist
+build
+.expo
+.expo-shared
+.env
+.env.local
+**/.env
+**/.env.local
+coverage
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+apps/api/uploads
+*.tsbuildinfo
+New Text Document.txt

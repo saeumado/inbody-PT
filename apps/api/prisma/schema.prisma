@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String            @id @default(uuid())
+  email           String            @unique
+  name            String?
+  pushToken       String?
+  createdAt       DateTime          @default(now())
+  scans           InBodyScan[]
+  plans           AiPlan[]
+  sessions        WorkoutSession[]
+  calorieEntries  CalorieEntry[]
+  foodPreferences FoodPreference[]
+}
+
+model InBodyScan {
+  id                 String    @id @default(uuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id])
+  scanDate           DateTime
+  scanTime           String?
+  deviceModel        String    @default("InBody770")
+  height             Float
+  age                Int
+  gender             String
+  weight             Float
+  totalBodyWater     Float
+  protein            Float
+  minerals           Float
+  bodyFatMass        Float
+  softLeanMass       Float
+  fatFreeMass        Float
+  bodyCellMass       Float
+  smm                Float
+  pbf                Float
+  bmi                Float
+  targetWeight       Float
+  weightControl      Float
+  fatControl         Float
+  muscleControl      Float
+  leanRightArmKg     Float
+  leanRightArm       Float
+  leanLeftArmKg      Float
+  leanLeftArm        Float
+  leanTrunkKg        Float
+  leanTrunk          Float
+  leanRightLegKg     Float
+  leanRightLeg       Float
+  leanLeftLegKg      Float
+  leanLeftLeg        Float
+  fatRightArmKg      Float
+  fatRightArm        Float
+  fatLeftArmKg       Float
+  fatLeftArm         Float
+  fatTrunkKg         Float
+  fatTrunk           Float
+  fatRightLegKg      Float
+  fatRightLeg        Float
+  fatLeftLegKg       Float
+  fatLeftLeg         Float
+  intracellularWater Float
+  extracellularWater Float
+  ecwRatio           Float
+  bmr                Int
+  waistHipRatio      Float
+  visceralFatArea    Float
+  smi                Float
+  phaseAngle         Float
+  recCalories        Int
+  inbodyScore        Int
+  manuallyEdited     Boolean   @default(false)
+  editedFields       Json?
+  rawData            Json
+  createdAt          DateTime  @default(now())
+  plan               AiPlan?
+}
+
+model AiPlan {
+  id            String     @id @default(uuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id])
+  scanId        String     @unique
+  scan          InBodyScan @relation(fields: [scanId], references: [id])
+  isActive      Boolean    @default(true)
+  analysisJson  Json
+  nutritionJson Json
+  programJson   Json
+  createdAt     DateTime   @default(now())
+}
+
+model CalorieEntry {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  date      DateTime @db.Date
+  entered   Int
+  target    Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date])
+}
+
+model FoodPreference {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  mealSlot     String
+  replacedFood String
+  chosenFood   String
+  createdAt    DateTime @default(now())
+}
+
+model WorkoutSession {
+  id          String       @id @default(uuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  planId      String?
+  sessionName String
+  sessionDate DateTime     @db.Date
+  startTime   DateTime?
+  endTime     DateTime?
+  durationMin Int?
+  totalVolume Float?
+  notes       String?
+  isManual    Boolean      @default(false)
+  sets        SessionSet[]
+  createdAt   DateTime     @default(now())
+}
+
+model SessionSet {
+  id            String         @id @default(uuid())
+  sessionId     String
+  session       WorkoutSession @relation(fields: [sessionId], references: [id])
+  exerciseName  String
+  setNumber     Int
+  repsCompleted Int
+  repsTarget    Int?
+  weightKg      Float?
+  isPR          Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+}
